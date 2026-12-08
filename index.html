@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Desa Trowulan - Mojokerto</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #f8f3e9;
+    color: #39291f;
+}
+
+/* NAVBAR */
+header {
+    background: #4a2518;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-family: Arial, sans-serif;
+}
+
+nav a:hover {
+    color: #e8b66b;
+}
+
+/* HERO */
+.hero {
+    height: 570px;
+    background:
+    linear-gradient(rgba(30,15,5,.45),
+    rgba(30,15,5,.7)),
+    center/cover;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #c47a35;
+    color: white;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+}
+
+.btn:hover {
+    background: #8d4823;
+}
+
+/* JUDUL SECTION */
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 35px;
+    color: #713b24;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #816c5d;
+    font-family: Arial, sans-serif;
+}
+
+/* TENTANG DESA */
+.about {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.about img {
+    width: 48%;
+    border-radius: 8px;
+    border: 6px solid #e8d6bd;
+}
+
+.about-text h2 {
+    font-size: 34px;
+    color: #713b24;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    line-height: 1.9;
+    margin-bottom: 15px;
+    font-family: Arial, sans-serif;
+}
+
+/* SEJARAH */
+.history {
+    background: #4a2518;
+    color: white;
+    text-align: center;
+}
+
+.history h2 {
+    font-size: 35px;
+    color: #edbd78;
+    margin-bottom: 25px;
+}
+
+.history p {
+    max-width: 850px;
+    margin: auto;
+    line-height: 2;
+    font-family: Arial, sans-serif;
+}
+
+/* WISATA */
+.wisata {
+    background: #eee3d2;
+}
+
+.wisata-container {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card h3 {
+    color: #713b24;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+    color: #6e6258;
+}
+
+/* POTENSI DESA */
+.potensi {
+    background: #fffaf1;
+}
+
+.potensi-container {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.potensi-box {
+    background: #713b24;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.potensi-box h3 {
+    color: #edbd78;
+    margin-bottom: 15px;
+}
+
+/* GALERI */
+.galeri-container {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.galeri-container img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: .3s;
+}
+
+.galeri-container img:hover {
+    transform: scale(1.04);
+}
+
+/* KONTAK */
+.kontak {
+    background: #eee3d2;
+    text-align: center;
+}
+
+.kontak p {
+    margin: 15px;
+    font-family: Arial, sans-serif;
+}
+
+/* FOOTER */
+footer {
+    background: #32190f;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+}
+
+footer p {
+    margin: 8px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+
+    .about img {
+        width: 100%;
+    }
+
+    .about-text h2 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <div class="logo">TROWULAN</div>
+
+    <nav>
+        <a href="#home">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#sejarah">Sejarah</a>
+        <a href="#wisata">Wisata</a>
+        <a href="#potensi">Potensi</a>
+        <a href="#kontak">Kontak</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>Desa Trowulan</h1>
+
+        <p>
+            Mengenal keindahan desa, kekayaan budaya,
+            dan warisan sejarah Majapahit di
+            Mojokerto, Jawa Timur.
+        </p>
+
+        <a href="#tentang" class="btn">
+            Jelajahi Desa
+        </a>
+    </div>
+</div>
+
+<section id="tentang">
+
+    <div class="about">
+
+        <img src="wringin lawang.jpg">
+
+        <div class="about-text">
+            <h2>Tentang Desa Trowulan</h2>
+
+            <p>
+                Desa Trowulan merupakan salah satu desa
+                yang berada di Kecamatan Trowulan,
+                Kabupaten Mojokerto, Provinsi Jawa Timur.
+            </p>
+
+            <p>
+                Desa ini memiliki hubungan erat dengan
+                kawasan peninggalan sejarah Kerajaan
+                Majapahit yang menjadi bagian penting
+                dari kekayaan sejarah Indonesia.
+            </p>
+
+            <a href="#sejarah" class="btn">
+                Baca Sejarah
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- SEJARAH -->
+<section class="history" id="sejarah">
+
+    <h2>Jejak Sejarah Majapahit</h2>
+
+    <p>
+        Trowulan dikenal sebagai kawasan penting
+        peninggalan Kerajaan Majapahit.
+        Berbagai peninggalan berupa candi, kolam,
+        gapura, dan artefak sejarah menjadi bukti
+        kekayaan peradaban masa lalu.
+
+        Warisan sejarah tersebut menjadi kebanggaan
+        masyarakat sekaligus pengingat pentingnya
+        menjaga dan melestarikan budaya bangsa.
+    </p>
+
+</section>
+
+
+<section class="wisata" id="wisata">
+
+    <div class="section-title">
+        <h2>Wisata Sejarah</h2>
+        <p>Mengenal peninggalan sejarah di kawasan Trowulan.</p>
+    </div>
+
+    <div class="wisata-container">
+
+        <div class="card">
+            <img src="segaran.jpg">
+
+            <div class="card-content">
+                <h3>Kolam Segaran</h3>
+                <p>
+                    Salah satu peninggalan sejarah
+                    Majapahit yang berada di Desa Trowulan.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="minak.jpg">
+
+            <div class="card-content">
+                <h3>Candi Minak Jinggo</h3>
+                <p>
+                    Situs peninggalan sejarah yang
+                    menjadi bagian dari kekayaan
+                    arkeologi Trowulan.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="pendopo.jpg">
+
+            <div class="card-content">
+                <h3>Pendopo Agung</h3>
+                <p>
+                    Salah satu tempat bersejarah
+                    yang dikenal di kawasan Trowulan.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="potensi" id="potensi">
+
+    <div class="section-title">
+        <h2>Potensi Desa</h2>
+        <p>Potensi yang dapat dikembangkan untuk kemajuan desa Trowulan.</p>
+    </div>
+
+    <div class="potensi-container">
+
+        <div class="potensi-box">
+            <h3>Wisata Budaya</h3>
+            <p>Melestarikan warisan budaya dan sejarah di Trowulan.</p>
+        </div>
+
+        <div class="potensi-box">
+            <h3>Pertanian</h3>
+            <p>Mengembangkan hasil pertanian masyarakat.</p>
+        </div>
+
+        <div class="potensi-box">
+            <h3>UMKM</h3>
+            <p>Mendukung produk dan usaha masyarakat desa.</p>
+        </div>
+
+        <div class="potensi-box">
+            <h3>Kerajinan</h3>
+            <p>Mengembangkan kreativitas dan kerajinan lokal.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="galeri">
+
+    <div class="section-title">
+        <h2>Galeri Trowulan</h2>
+        <p>Dokumentasi keindahan dan warisan sejarah.</p>
+    </div>
+
+    <div class="galeri-container">
+
+        <img src="Galeri1.webp">
+
+        <img src="galeri2.jpg">
+
+        <img src="galeri3.webp">
+
+        <img src="galeri4.jpg">
+
+    </div>
+</section>
+
+<section class="kontak" id="kontak">
+
+    <div class="section-title">
+        <h2>Informasi Desa</h2>
+        <p>Hubungi Pemerintah Desa Trowulan.</p>
+    </div>
+
+    <p><b>Alamat:</b> Jl. Pendopo Agung No. 99, Ngelinguk, Trowulan, Kec. Trowulan, Kabupaten Mojokerto, Jawa Timur 61362</p>
+
+    <p><b>Provinsi:</b> Jawa Timur</p>
+
+    <p><b>Kode Pos:</b> 61362</p>
+    <p><b>Nomor:</b> +62 815-1621-075   </p>
+
+    <a href="https://www.trowulan-mjkkab.desa.id/"
+    class="btn" target="_blank">
+        Website Resmi Desa
+    </a>
+
+</section>
+
+<footer>
+
+    <p>© 2026 Desa Trowulan</p>
+
+    <p>
+        Jaga Budayanya, 
+        Lestarikan Jati Dirinya.
+
+    </p>
+
+</footer>
+
+</body>
+  </html>
